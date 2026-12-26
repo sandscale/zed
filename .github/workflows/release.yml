@@ -1,0 +1,31 @@
+# Copyright 2026 Sandscale, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+# For a v* tag: checks the tag against extension.toml, tests, builds the extension the way Zed does
+# and attaches the package to a GitHub release. Publishing to Zed's extension registry is a pull
+# request to zed-industries/extensions, made by hand (see README.md); no token is used here.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Tag matches extension.toml
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          have="$(sed -n 's/^version = "\(.*\)"$/\1/p' extension.toml | head -n1)"
+          test "$want" = "$have" || { echo "tag $GITHUB_REF_NAME but extension.toml is $have"; exit 1; }
+      - run: rustup toolchain install stable --profile minimal --target wasm32-wasip2
+      - run: ./package.sh
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.sha256 --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md

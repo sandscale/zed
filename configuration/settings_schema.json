@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sandscale context server settings",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cli_path": {
+      "type": "string",
+      "description": "The Sandscale CLI: \"sandscale\" (found on Zed's PATH) or the absolute path to it, for example /Users/you/.sandscale/bin/sandscale. Only the Sandscale CLI is accepted.",
+      "default": "sandscale"
+    }
+  }
+}

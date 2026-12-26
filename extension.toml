@@ -1,0 +1,12 @@
+# Copyright 2026 Sandscale, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+id = "sandscale"
+name = "Sandscale"
+version = "0.1.0"
+schema_version = 1
+authors = ["Sandscale <support@sandscale.dev>"]
+description = "Run code, tests and builds in Sandscale sandboxes from Zed's Agent Panel, through the Sandscale MCP server of the Sandscale CLI."
+repository = "https://github.com/sandscale/zed"
+
+[context_servers.sandscale]

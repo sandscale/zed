@@ -1,0 +1,5 @@
+// "sandscale" is looked up on Zed's PATH. If Zed cannot find it, write the absolute path,
+// for example "/Users/you/.sandscale/bin/sandscale" (Zed does not expand ~).
+{
+  "cli_path": "sandscale"
+}

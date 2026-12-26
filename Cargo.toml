@@ -1,0 +1,26 @@
+# Copyright 2026 Sandscale, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "sandscale-zed"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+description = "Sandscale for Zed: the Sandscale MCP server in Zed's Agent Panel"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+zed_extension_api = "=0.7.0"
+serde_json = "1"
+
+[dev-dependencies]
+toml = "0.8"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

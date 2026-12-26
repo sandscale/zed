@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.sandscale/sandscale",
+  "description": "Remote MCP for Firecracker microVM sandboxes, with your sign-in, Vault, and an audit log.",
+  "title": "Sandscale",
+  "version": "1.0.0",
+  "websiteUrl": "https://sandscale.dev",
+  "icons": [
+    {
+      "src": "https://sandscale.dev/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.sandscale.dev/mcp"
+    }
+  ]
+}
